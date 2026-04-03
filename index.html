@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK FlOW</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg 1"></div>
+    <div class="bg 2"></div>
+    <div class="bg 3"></div>
+
+    <button class="btn" onclick="toggleTheme()" title="TOGGLE THEME">🌙</button>
+    <div class="wrap">
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">TASK<span>Flow</span></div>
+                <div class="date-pill" id="date-pill"></div>
+            </div>
+            <div class="header-sub"> STAY FOCUSED </div>
+            <div class="progress-wrap">
+                <div class="progress - meta">
+                    <div class="progress - label">0 of 0 completed</div>
+                    <div class="progress - pct">0%</div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id ="progess-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-num">0</div>
+                <div class="stat-label" id="total-tasks">TOTAL</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="stat-active">0</div>
+                <div class="stat-label">ACTIVE</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="stat-completed">0</div>
+                <div class="stat-label">DONE</div>
+            </div>
+        </div>
+        <!-- TASKS -->
+         <div class="input-section">
+            <div class="input-card">
+                <div class="input-row">
+                    <input type="text" class="task-input" id="task-input"   placeholder="ADD A TASK" maxlength="200">
+                    <button id="add-task-btn">+ ADD</button>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">PRIORITY</span>
+                    <div class="priority-btns">
+                        <button class="p-btn" data-p="low" onclick="setPriority('low','this')">LOW</button>
+                        <button class="p-btn" data-p="medium" onclick="setPriority('medium','this')">MEDIUM</button>
+                        <button class="p-btn" data-p="high" onclick="setPriority('high','this')">HIGH</button>
+                    </div>
+                    <select class="category-sel" id="cat-sel">
+                        <option value="work">💼 Work</option>
+                        <option value="personal">🏠 Personal</option>
+                        <option value="health">💪 Health</option>
+                        <option value="finance">💰 Finance</option>
+                        <option value="other">📌 Other</option>
+                    </select>
+                    <input class="due-input" type="date" id="due-input" title="Due date">
+                </div>
+            </div>
+        </div>
+        <!-- SEARCH -->
+        <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="7" cy="7" r="6" stroke="currentColor" strokewidth="1.5"/>
+                <path d="M11 11L14 14" stroke="currentColor" strokewidth="1.5" stroke-linecap="round"/>
+            </svg>
+            <input class="search-input" id="search-input" placeholder="SEARCH TASKS ...">
+        </div>
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <button class="filter-btn active" onclick="setFilter('all','this')">
+                <span class="filter-dot dot-all"></span>ALL
+            </button>
+            <button class="filter-btn" onclick="setFilter('active','this')">
+                <span class="filter-dot dot-active"></span>ACTIVE
+            </button>
+            <button class="filter-btn" onclick="setFilter('done','this')">
+                <span class="filter-dot dot-done"></span>DONE
+            </button>
+            <button class="filter-btn" onclick="setFilter('high','this')">🔴 High</button>
+            <button class="filter-btn" onclick="setFilter('pinned','this')">📌 Pinned</button>
+            <div class="spacer"></div>
+            <select class="sort-sel" id="sort-sel">
+                <option value="added"> SORT: ADDED</option>
+                <option value="priority">SORT: PRIORITY</option>
+                <option value="due"> SORT: DUE DATE</option>
+                <option value="alpha">SORT: A-Z</option>
+            </select>
+        </div>
+        <!-- TASK LIST -->
+        <div class="task-list" id="task-list"></div>
+        <div class="empty" id="empty">
+            <div class="empty-icon">+</div>
+            <div class="empty-text">NOTHING WRONG</div>
+        </div>
+        <!-- FOOTER -->
+         <div class="footer">
+            <span id="footer-count"></span>
+            <div class="footer-actions">
+                <button class="text-btn safe" onclick="exportTasks()">EXPORT JSON</button>
+                <button class="text-btn" onclick="clearDone()">CLEAR DONE</button>
+                <button class="text-btn" onclick="clearAll()">CLEAR ALL</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"> </script>         
+</body>
+</html>
